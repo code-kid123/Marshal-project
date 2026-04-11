@@ -31,7 +31,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import MainLayout from './layouts/MainLayout';
 import Home from './pages/Home';
 import Products from './pages/Products';
-import Gallery from './pages/gallery'; 
+import Gallery from './pages/Gallery'; 
 import About from './pages/About';
 import Contact from './pages/Contact';
 
