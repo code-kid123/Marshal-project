@@ -1,0 +1,249 @@
+import React from 'react';
+import { Link } from 'react-router-dom'; // Added for Footer Navigation
+import { motion } from 'framer-motion';
+import { ArrowRight, Crown, Star, ShieldCheck } from 'lucide-react';
+
+// --- CONSTANTS & UTILS ---
+const WHATSAPP_NUMBER = "2347018075711";
+
+const getWhatsAppURL = (message) => {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+};
+
+const products = [
+  {
+    id: 1,
+    title: "The Grand Commission: Wedding Artistry",
+    category: "Haute Couture",
+    description: "Architectural tiers meeting classical French floristry. A centerpiece designed for Lagos' most prestigious celebrations.",
+    price: "From ₦750,000",
+    image: "https://images.unsplash.com/photo-1527477396000-e27163b481c2?q=80&w=1200", 
+    featured: true,
+    badge: "Most Requested"
+  },
+  {
+    id: 2,
+    title: "Executive Patisserie Masterclass",
+    category: "Elite Mentorship",
+    description: "A 48-hour intensive dive into the science of tempering and sugar artistry for the professional aspirant.",
+    price: "₦350,000",
+    image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=1200",
+    featured: false,
+    badge: "Limited Entry"
+  },
+  {
+    id: 3,
+    title: "The Noir Collection: Gala Series",
+    category: "Signature Series",
+    description: "Hand-painted truffles and gilded macarons curated for corporate boardrooms and private galleries.",
+    price: "Invitation Only",
+    image: "https://images.unsplash.com/photo-1581791534721-e599df4417f7?q=80&w=1200", 
+    featured: false,
+  },
+  {
+    id: 4,
+    title: "Architectural Sugar Sculptures",
+    category: "Bespoke Sculpting",
+    description: "Gravity-defying edible installations designed to mirror the structural elegance of modern luxury homes.",
+    price: "Custom Quote",
+    image: "https://images.unsplash.com/photo-1519340333755-56e9c1d04579?q=80&w=1200",
+    featured: true,
+  }
+];
+
+// --- SUB-COMPONENT: PRODUCT CARD ---
+const ProductCard = ({ item, index }) => {
+  const contactMessage = `Hello Marshal Pâtisserie, I am interested in inquiring about "${item.title}". Please provide more details.`;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8, delay: index * 0.1 }}
+      className={`group relative overflow-hidden bg-[#0F0F0F] rounded-sm border border-white/5 ${
+        item.featured ? 'md:col-span-2' : 'col-span-1'
+      }`}
+    >
+      <div className="relative h-[500px] w-full overflow-hidden">
+        <motion.img
+          whileHover={{ scale: 1.1 }}
+          transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
+          src={item.image}
+          alt={item.title}
+          className="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-1000"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
+      </div>
+
+      {item.badge && (
+        <div className="absolute top-6 left-6 z-20">
+          <span className="flex items-center gap-2 bg-[#D4AF37] text-black text-[9px] font-black uppercase tracking-[0.2em] px-3 py-1 shadow-xl">
+            <Star size={10} fill="currentColor" /> {item.badge}
+          </span>
+        </div>
+      )}
+
+      <div className="absolute inset-0 z-20 flex flex-col justify-end p-8 md:p-12">
+        <span className="text-[#D4AF37] text-[10px] uppercase tracking-[0.4em] mb-4 block font-bold">
+          {item.category}
+        </span>
+        
+        <h3 className="text-3xl md:text-4xl font-serif text-white mb-4 leading-tight">
+          {item.title}
+        </h3>
+
+        <div className="max-h-0 opacity-0 group-hover:max-h-40 group-hover:opacity-100 transition-all duration-700 ease-in-out overflow-hidden">
+          <p className="text-white/50 font-light text-sm md:text-base leading-relaxed mb-6 max-w-md">
+            {item.description}
+          </p>
+        </div>
+
+        <div className="flex items-center justify-between border-t border-white/10 pt-6 mt-2">
+          <span className="text-white font-serif italic text-sm tracking-widest">
+            {item.price}
+          </span>
+          <a
+            href={getWhatsAppURL(contactMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-3 text-white text-[10px] uppercase tracking-[0.3em] font-bold hover:text-[#D4AF37] transition-colors group/btn"
+          >
+            Request Consultation 
+            <ArrowRight size={14} className="group-hover/btn:translate-x-2 transition-transform" />
+          </a>
+        </div>
+      </div>
+
+      <div className="absolute inset-0 border border-transparent group-hover:border-[#D4AF37]/20 transition-colors pointer-events-none" />
+    </motion.div>
+  );
+};
+
+// --- MAIN PAGE COMPONENT ---
+const Products = () => {
+  const globalInquiryMsg = "Hello Marshal Pâtisserie, I would like to speak with your Creative Director regarding a custom project.";
+
+  return (
+    <div className="bg-[#0A0A0A] text-white min-h-screen">
+      
+      {/* 1. Cinematic Intro */}
+      <section className="pt-40 pb-20 px-6 max-w-5xl mx-auto text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+        >
+          <div className="flex justify-center items-center gap-4 mb-8">
+            <div className="h-[1px] w-12 bg-[#D4AF37]/40" />
+            <Crown className="text-[#D4AF37] w-6 h-6 stroke-[1px]" />
+            <div className="h-[1px] w-12 bg-[#D4AF37]/40" />
+          </div>
+          <h1 className="text-5xl md:text-7xl font-serif mb-8 tracking-tight">
+            Couture <span className="italic text-[#D4AF37]">Collections</span>
+          </h1>
+          <p className="text-white/40 font-light leading-relaxed max-w-2xl mx-auto text-sm md:text-lg">
+            An uncompromising pursuit of perfection. Every creation at Marshal Pâtisserie is a custom-commissioned masterpiece, engineered for the most discerning palates in Lagos and beyond.
+          </p>
+        </motion.div>
+      </section>
+
+      {/* 2. Bento Grid Section */}
+      <section className="px-6 pb-32 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {products.map((item, index) => (
+            <ProductCard key={item.id} item={item} index={index} />
+          ))}
+        </div>
+      </section>
+
+      {/* 3. Conversion Footer CTA */}
+      <section className="py-40 border-t border-white/5 bg-white/[0.01] relative overflow-hidden">
+        <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]" />
+        
+        <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1 }}
+          >
+            <h2 className="text-4xl md:text-6xl font-serif mb-8">
+              Work With <span className="italic text-[#D4AF37]">The Atelier.</span>
+            </h2>
+            <p className="text-white/40 font-light mb-12 max-w-xl mx-auto">
+              We accept a limited number of commissions per month to maintain our standard of excellence. Secure your date via a private consultation.
+            </p>
+            <a
+              href={getWhatsAppURL(globalInquiryMsg)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-5 bg-[#D4AF37] text-black px-14 py-6 rounded-full font-bold uppercase text-[11px] tracking-[0.4em] hover:bg-white transition-all duration-500 shadow-2xl"
+            >
+              Start Your Inquiry
+              <ArrowRight size={18} />
+            </a>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* 4. FOOTER INTEGRATION */}
+      <footer className="relative border-t border-white/5 bg-[#0B0B0B] pt-32 pb-12">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="grid gap-16 lg:grid-cols-2">
+            <div className="space-y-8">
+              <h2 className="font-serif text-4xl tracking-widest text-[#D4AF37]">MARSHAL PÂTISSERIE</h2>
+              <p className="max-w-md text-sm leading-loose tracking-wide text-white/40 font-light">
+                A private maison dedicated to the intersection of contemporary art and classical French pastry technique.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-8">
+              <div className="space-y-6">
+                <h3 className="text-[11px] font-bold uppercase tracking-[0.3em] text-white/20">Navigation</h3>
+                <ul className="space-y-4">
+                  {[
+                    { name: "Cakes", path: "/products" },
+                    { name: "Our Story", path: "/about" },
+                    { name: "Contact", path: "/contact" },
+                    { name: "Gallery", path: "/gallery" }
+                  ].map((item) => (
+                    <li key={item.name}>
+                      <Link to={item.path} className="font-serif text-lg text-white/70 hover:text-[#D4AF37] transition-colors">
+                        {item.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="space-y-6">
+                <h3 className="text-[11px] font-bold uppercase tracking-[0.3em] text-white/20">Social</h3>
+                <div className="flex flex-col gap-4">
+                  <a href="#" className="text-xs text-[#D4AF37] hover:underline">Instagram</a>
+                  <a href="#" className="text-xs text-[#D4AF37] hover:underline">LinkedIn</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="mt-24 border-t border-white/5 pt-8 text-center text-[10px] uppercase tracking-[0.2em] text-white/20 font-bold">
+            © {new Date().getFullYear()} Marshal Pâtisserie.
+          </div>
+        </div>
+      </footer>
+
+      {/* Floating Luxury Action Button */}
+      <motion.a
+        href={getWhatsAppURL("Inquiry from the Collections page.")}
+        target="_blank"
+        rel="noopener noreferrer"
+        initial={{ opacity: 0, scale: 0 }}
+        animate={{ opacity: 1, scale: 1 }}
+        whileHover={{ scale: 1.1 }}
+        className="fixed bottom-10 right-10 z-50 bg-[#D4AF37] text-black p-5 rounded-full shadow-[0_0_30px_rgba(212,175,55,0.3)] hover:shadow-[0_0_50px_rgba(212,175,55,0.5)] transition-all"
+      >
+        <ShieldCheck size={24} />
+      </motion.a>
+
+    </div>
+  );
+};
+
+export default Products;
